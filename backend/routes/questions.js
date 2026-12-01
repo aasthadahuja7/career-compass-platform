@@ -1,168 +1,196 @@
+
 const express = require('express');
 const router = express.Router();
 
-// Assessment questions with categories
+// =====================================
+// CAREER COMPASS - ASSESSMENT QUESTIONS
+// Total: 25 questions
+// 5 questions per personality dimension
+// =====================================
+
 const questions = [
+  // =====================================
+  // 1. ANALYTICAL
+  // =====================================
   {
     id: 1,
-    text: "I enjoy analyzing complex problems and finding logical solutions",
-    category: "analytical",
-    opposite: "creative"
+    question: "I enjoy solving problems that require logical thinking.",
+    dimension: "analytical",
+    reverseScored: false,
   },
   {
     id: 2,
-    text: "I prefer working with my hands to build or repair physical objects",
-    category: "practical",
-    opposite: "analytical"
+    question: "I like working with numbers, data, and statistics.",
+    dimension: "analytical",
+    reverseScored: false,
   },
   {
     id: 3,
-    text: "I often come up with innovative ideas that others haven't considered",
-    category: "creative",
-    opposite: "practical"
+    question: "I find it difficult to identify patterns in information.",
+    dimension: "analytical",
+    reverseScored: true,
   },
   {
     id: 4,
-    text: "I find fulfillment in helping others overcome personal challenges",
-    category: "social",
-    opposite: "business"
+    question: "I prefer making decisions based on facts and evidence.",
+    dimension: "analytical",
+    reverseScored: false,
   },
   {
     id: 5,
-    text: "I naturally take leadership roles and enjoy organizing group activities",
-    category: "business",
-    opposite: "social"
+    question: "I avoid tasks that require detailed analysis.",
+    dimension: "analytical",
+    reverseScored: true,
   },
+
+  // =====================================
+  // 2. CREATIVE
+  // =====================================
   {
     id: 6,
-    text: "I prefer systematic approaches with clear steps and predictable outcomes",
-    category: "analytical",
-    opposite: "creative"
+    question: "I enjoy coming up with new and original ideas.",
+    dimension: "creative",
+    reverseScored: false,
   },
   {
     id: 7,
-    text: "I express myself best through artistic or creative mediums",
-    category: "creative",
-    opposite: "analytical"
+    question: "I like expressing myself through design, art, or writing.",
+    dimension: "creative",
+    reverseScored: false,
   },
   {
     id: 8,
-    text: "I enjoy troubleshooting mechanical or technical equipment",
-    category: "practical",
-    opposite: "social"
+    question: "I find it difficult to think of alternative solutions.",
+    dimension: "creative",
+    reverseScored: true,
   },
   {
     id: 9,
-    text: "I feel energized when teaching or mentoring others",
-    category: "social",
-    opposite: "business"
+    question: "I enjoy experimenting with different approaches to a task.",
+    dimension: "creative",
+    reverseScored: false,
   },
   {
     id: 10,
-    text: " I'm comfortable taking calculated risks to achieve goals",
-    category: "business",
-    opposite: "social"
+    question: "I prefer following fixed instructions rather than exploring new ideas.",
+    dimension: "creative",
+    reverseScored: true,
   },
+
+  // =====================================
+  // 3. SOCIAL
+  // =====================================
   {
     id: 11,
-    text: "I prefer working with data and numbers rather than people",
-    category: "analytical",
-    opposite: "creative"
+    question: "I enjoy communicating and interacting with new people.",
+    dimension: "social",
+    reverseScored: false,
   },
   {
     id: 12,
-    text: "I often see possibilities and connections that others miss",
-    category: "creative",
-    opposite: "analytical"
+    question: "I feel comfortable working in a team.",
+    dimension: "social",
+    reverseScored: false,
   },
   {
     id: 13,
-    text: "I enjoy learning how machines and systems work from the inside",
-    category: "practical",
-    opposite: "social"
+    question: "I find it difficult to understand other people's feelings.",
+    dimension: "social",
+    reverseScored: true,
   },
   {
     id: 14,
-    text: " I'm skilled at mediating conflicts and finding compromises",
-    category: "social",
-    opposite: "business"
+    question: "I enjoy helping others solve their problems.",
+    dimension: "social",
+    reverseScored: false,
   },
   {
     id: 15,
-    text: "I'm motivated by financial success and material achievements",
-    category: "business",
-    opposite: "social"
+    question: "I avoid situations that require me to communicate with others.",
+    dimension: "social",
+    reverseScored: true,
   },
+
+  // =====================================
+  // 4. PRACTICAL
+  // =====================================
   {
     id: 16,
-    text: "I prefer evidence-based decision making over intuition",
-    category: "analytical",
-    opposite: "creative"
+    question: "I enjoy working on hands-on tasks and practical projects.",
+    dimension: "practical",
+    reverseScored: false,
   },
   {
     id: 17,
-    text: "I enjoy experimenting with new approaches and unconventional methods",
-    category: "creative",
-    opposite: "analytical"
+    question: "I can turn theoretical ideas into working solutions.",
+    dimension: "practical",
+    reverseScored: false,
   },
   {
     id: 18,
-    text: "I prefer concrete, tangible results over abstract concepts",
-    category: "practical",
-    opposite: "social"
+    question: "I struggle to apply what I learn in real-life situations.",
+    dimension: "practical",
+    reverseScored: true,
   },
   {
     id: 19,
-    text: "I prioritize group harmony over individual achievement",
-    category: "social",
-    opposite: "business"
+    question: "I prefer learning by doing rather than only reading or listening.",
+    dimension: "practical",
+    reverseScored: false,
   },
   {
     id: 20,
-    text: "I enjoy competitive environments and striving to be the best",
-    category: "business",
-    opposite: "social"
+    question: "I give up easily when a practical task becomes challenging.",
+    dimension: "practical",
+    reverseScored: true,
   },
+
+  // =====================================
+  // 5. BUSINESS
+  // =====================================
   {
     id: 21,
-    text: "I find satisfaction in creating efficient systems and processes",
-    category: "analytical",
-    opposite: "creative"
+    question: "I enjoy taking the lead and organizing people.",
+    dimension: "business",
+    reverseScored: false,
   },
   {
     id: 22,
-    text: "I often daydream about imaginative scenarios and possibilities",
-    category: "creative",
-    opposite: "analytical"
+    question: "I am interested in entrepreneurship and starting new ventures.",
+    dimension: "business",
+    reverseScored: false,
   },
   {
     id: 23,
-    text: "I prefer learning through hands-on experience rather than theory",
-    category: "practical",
-    opposite: "social"
+    question: "I hesitate when I have to make important decisions.",
+    dimension: "business",
+    reverseScored: true,
   },
   {
     id: 24,
-    text: "I'm naturally empathetic and can sense others' emotions easily",
-    category: "social",
-    opposite: "business"
+    question: "I enjoy planning goals and finding ways to achieve them.",
+    dimension: "business",
+    reverseScored: false,
   },
   {
     id: 25,
-    text: "I enjoy strategic planning and long-term goal setting",
-    category: "business",
-    opposite: "social"
-  }
+    question: "I find it uncomfortable to take responsibility for a team.",
+    dimension: "business",
+    reverseScored: true,
+  },
 ];
 
-// GET /api/questions - Return questions list
+// =====================================
+// GET ALL QUESTIONS
+// GET /api/questions
+// =====================================
+
 router.get('/', (req, res) => {
-  try {
-    res.json(questions);
-  } catch (error) {
-    console.error('Error fetching questions:', error);
-    res.status(500).json({ error: 'Internal server error' });
-  }
+  res.status(200).json({
+    success: true,
+    totalQuestions: questions.length,
+    questions,
+  });
 });
 
 module.exports = router;
